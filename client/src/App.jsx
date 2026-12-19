@@ -31,7 +31,7 @@ export default function App() {
   const authenticate = path => async data => setUser(await api(path, 'POST', data))
   const dashboard = <Navigate to="/dashboard" replace />
   const login = <Navigate to="/login" replace />
-  if (error || user === undefined) return <main className="min-h-screen bg-slate-950 p-10 text-white">{error || 'Loading…'}</main>
+  if (error || user === undefined) return <main className="min-h-screen p-10">{error || 'Loading…'}</main>
   return <Routes>
     <Route path="/" element={<MainLayout user={user} logout={logout} />}>
       <Route index element={user ? dashboard : <Home />} />

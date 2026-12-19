@@ -46,9 +46,9 @@ export default function AuthForm({ register = false, onSubmit }) {
       {register && field('confirm', 'Confirm password', mode, 'new-password', 128)}
       <label className="flex gap-2"><input type="checkbox" checked={visible}
         onChange={event => setVisible(event.target.checked)} />Show password{register && 's'}</label>
-      {error && <p role="alert" className="text-rose-300">{error}</p>}
+      {error && <p role="alert" className="text-red-800">{error}</p>}
       <button className="primary w-full" disabled={busy}>{busy ? 'Please wait…' : register ? 'Create account' : 'Sign in'}</button>
-      <Link className="block text-center text-blue-400" to={register ? '/login' : '/register'}>
+      <Link className="block text-center accent" to={register ? '/login' : '/register'}>
         {register ? 'Already registered? Sign in' : 'New here? Create an account'}
       </Link>
     </form>

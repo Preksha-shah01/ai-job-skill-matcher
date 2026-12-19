@@ -4,22 +4,22 @@ function NotFound() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center">
 
-      <h1 className="text-8xl font-extrabold text-blue-400">
+      <h1 className="text-8xl font-extrabold accent">
         404
       </h1>
 
-      <h2 className="mt-4 text-3xl font-bold text-white">
+      <h2 className="mt-4 text-3xl font-bold ">
         Page Not Found
       </h2>
 
-      <p className="mt-4 max-w-md text-slate-400">
+      <p className="mt-4 max-w-md muted">
         The page you are looking for doesn't exist
         or may have been moved.
       </p>
 
       <Link
         to="/"
-        className="mt-8 rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700"
+        className="mt-8 primary"
       >
         Back to Home
       </Link>

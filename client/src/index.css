@@ -1,9 +1,95 @@
 @import "tailwindcss";
 
-@layer components {
-  .panel { @apply rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-7; }
-  .field { @apply mt-2 block w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2.5 text-white; }
-  .primary { @apply inline-block rounded-lg bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-60; }
-  button { @apply cursor-pointer disabled:cursor-wait; }
-  :focus-visible { @apply outline-2 outline-offset-4 outline-blue-400; }
+:root {
+  --ink: #1c3534;
+  --rust: #a33b1e;
+  --line: #d8d9ce;
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: #faf8f1;
+}
+button, select { cursor: pointer }
+button:disabled { opacity: .6; cursor: wait }
+:focus-visible { outline: 3px solid #bc6a3e; outline-offset: 4px }
+h1, .steps h2, .stats strong, .job h3 { font: 400 2.75rem/1.12 Georgia, serif; letter-spacing: -.04em }
+h1 em, .accent { color: var(--rust) }
+.muted, .steps p, .intro p { color: #546462 }
+.primary, .outline-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 1.4rem;
+  background: var(--rust); color: white; font-weight: 600; padding: .78rem 1.35rem; border-radius: 8px;
+}
+.primary:hover { background: #843219 }
+.primary span { font: 1.45rem/1 Georgia, serif }
+.outline-link { background: transparent; border: 1px solid #82908a; color: var(--ink); padding: .48rem 1rem }
+.outline-link:hover { background: #ebece3 }
+.public-site, .workspace { min-height: 100dvh; display: flex; flex-direction: column }
+.content { display: flex; min-width: 0; flex: 1; flex-direction: column }
+.navigation, .links, .brand { display: flex; align-items: center; gap: 1.65rem; font-weight: 600 }
+.navigation { justify-content: space-between; font-size: .93rem }
+.brand { gap: .6rem; font: bold 1.55rem Georgia, serif; letter-spacing: -.055em }
+.public-site .navigation, .home { width: min(1180px, 89%); margin: 0 auto }
+.public-site .navigation { padding: 1.5rem 0; border-bottom: 1px solid var(--line) }
+.public-site .active, .links a:hover { color: var(--rust) }
+.intro { display: grid; grid-template-columns: 1.06fr 1fr; align-items: center; gap: 3%; padding: clamp(3rem,7vh,6rem) 0 }
+.intro h1 { font-size: clamp(2.7rem,5.7vw,5rem); line-height: 1.04; letter-spacing: -.055em }
+.intro p { font-size: clamp(1rem,1.4vw,1.18rem); max-width: 27rem; margin: 1.65rem 0 2rem }
+.landscape { width: 100%; display: block }
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 4%; border-top: 1px solid var(--line); padding: 2rem 0 3rem }
+.steps li { display: flex; gap: 1rem }
+.steps span { color: var(--rust); font: italic 1.15rem Georgia, serif; padding-top: .17rem }
+.steps h2 { font-size: 1.45rem; letter-spacing: -.025em; margin-bottom: .55rem }
+.steps p { font-size: .96rem }
+.panel { border: 1px solid var(--line); background: #fffefa; border-radius: 18px; padding: clamp(1.2rem,3vw,2rem); box-shadow: 0 10px 35px #26352a08 }
+.panel h1 { font-size: 2.25rem }
+.field { display: block; width: 100%; border: 1px solid #b7c1b9; border-radius: 7px; margin-top: .4rem; padding: .65rem .8rem; background: white; font-weight: 400 }
+.field::placeholder { color: #697570 }
+label { font-size: .94rem; font-weight: 600 }
+input { accent-color: var(--rust) }
+.workspace { flex-direction: row }
+.workspace .navigation { background: #193634; color: #faf8f1; flex-direction: column; align-items: stretch; justify-content: start; position: sticky; top: 0; height: 100dvh; width: 236px; padding: 2rem 1.1rem }
+.workspace .links { flex-direction: column; gap: .35rem; align-items: stretch; margin-top: 1.5rem }
+.workspace .links a, .workspace nav button { padding: .7rem 1rem; text-align: left; border-radius: 7px }
+.workspace .links a:hover, .workspace .links .active { background: #35524e; color: #fff6e5 }
+.workspace nav button { margin-top: auto }
+.stats { display: grid; grid-template-columns: repeat(4,1fr); padding: 1.35rem 0; border-block: 1px solid var(--line) }
+.stats strong { font-size: 2.05rem }
+.focus-note { padding: .85rem 1rem; background: #f3ead9; border-left: 3px solid #c57855 }
+.job { padding: 1.45rem 0; border-top: 1px solid var(--line) }
+.job h3 { font-size: 1.65rem; letter-spacing: -.025em }
+.job strong { color: #246254; font-size: 1.28rem }
+.job button:hover, .accent:hover { text-decoration: underline }
+@media (max-width: 850px) {
+  .workspace { flex-direction: column }
+  .workspace .navigation { height: auto; width: 100%; flex-flow: row wrap; align-items: center; justify-content: space-between; padding: 1rem; gap: .6rem; position: static }
+  .workspace .links { flex-direction: row; margin: 0 }
+  .workspace nav button { margin: 0 }
+  .steps li { flex-direction: column; gap: .4rem }
+}
+@media (max-width: 700px) {
+  .intro, .steps { grid-template-columns: 1fr; gap: 2rem }
+  .intro h1 { font-size: clamp(2.2rem,10.6vw,4.3rem) }
+  .intro { padding: 2.6rem 0 1.7rem }
+  .intro p { margin: 1.2rem 0 1.5rem }
+  .landscape { max-width: 410px; margin: auto }
+  .steps li { flex-direction: row; gap: .9rem }
+  .navigation, .links { gap: .65rem; font-size: .84rem; flex-wrap: wrap }
+  .brand { font-size: 1.25rem; gap: .35rem }
+  .brand img { width: 27px }
+  .outline-link { padding: .42rem .55rem }
+  .public-site .navigation { padding: 1rem 0; width: 93% }
+  .workspace .links { order: 3; width: 100% }
+  .workspace .links a { flex: 1; text-align: center; padding: .5rem }
+  .stats { grid-template-columns: 1fr 1fr; row-gap: .8rem }
+  h1 { font-size: 2.18rem }
+  .panel h1 { font-size: 1.9rem }
+}
+.workspace .landscape { margin-top: auto; opacity: .87 }
+.workspace nav button { margin-top: 0; border-top: 1px solid #45625b; border-radius: 0 }
+.coverage { min-width: 6rem; text-align: right }
+.coverage span, .coverage i { display: block; height: 4px; border-radius: 4px; background: #dee3da }
+.coverage i { background: #377262 }
+@media (max-width: 850px) {
+  .workspace .landscape { display: none }
+  .workspace nav button { border: 0 }
+  .coverage { min-width: 3.5rem }
 }
