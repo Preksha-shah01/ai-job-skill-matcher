@@ -1,11 +1,11 @@
 import { Outlet } from 'react-router'
 import Navbar from '../components/Navbar'
 
-function MainLayout() {
+function MainLayout({ user, logout }) {
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-white">
 
-      <Navbar />
+      <Navbar user={user} logout={logout} />
 
       <div className="flex flex-1 flex-col">
         <Outlet />
