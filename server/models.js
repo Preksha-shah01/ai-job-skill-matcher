@@ -17,6 +17,7 @@ export const profile = z.object({
   preferences: z.string().trim().max(500)
 })
 export const listing = z.object({
+  status: z.enum(['Saved', 'Applied', 'Interview', 'Offer', 'Closed']).default('Saved'),
   title: text, company: text, location: text,
   skills: skills.refine(list => list.length > 0)
 })
@@ -28,7 +29,7 @@ export const User = mongoose.model('User', new mongoose.Schema({
 }))
 export const Job = mongoose.model('Job', new mongoose.Schema({
   owner: { type: mongoose.Schema.Types.ObjectId, index: true },
-  title: String, company: String, location: String, skills: [String]
+  status: String, title: String, company: String, location: String, skills: [String]
 }))
 export const samples = [
   ['Frontend Developer', 'Orbit', 'Remote', ['React', 'JavaScript', 'CSS', 'Git']],

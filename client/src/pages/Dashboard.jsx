@@ -38,7 +38,7 @@ export default function Dashboard({ user }) {
 
   const rows = (jobs || []).filter(job =>
     (scope === 'all' || (scope === 'mine' ? !job.sample : job.sample)) &&
-    [job.title, job.company, job.location, ...job.skills].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+    [job.title, job.company, job.location, job.status, ...job.skills].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
   const gaps = new Map()
   for (const job of rows) for (const skill of job.missing) gaps.set(skill, (gaps.get(skill) || 0) + 1)
   const [priority] = [...gaps].sort((a,b) => b[1] - a[1])
@@ -60,6 +60,11 @@ export default function Dashboard({ user }) {
             defaultValue={key === 'skills' ? editing.skills?.join(', ') : editing[key]} />
         </label>
       })}
+      <label className="block">Application status
+        <select name="status" className="field" defaultValue={editing.status || 'Saved'}>
+          {['Saved', 'Applied', 'Interview', 'Offer', 'Closed'].map(value => <option key={value}>{value}</option>)}
+        </select>
+      </label>
       <button className="primary mr-5" disabled={busy}>Save job</button>
       <button type="button" onClick={() => setEditing(null)}>Cancel</button>
     </form>}
@@ -88,7 +93,7 @@ export default function Dashboard({ user }) {
           <div className="flex justify-between gap-3">
             <h3 className="text-xl font-bold">{job.title}</h3><strong className="text-2xl text-blue-400">{job.score}%</strong>
           </div>
-          <p className="text-slate-400">{job.company} · {job.location} · {job.sample ? 'Sample' : 'Private'}</p>
+          <p className="text-slate-400">{job.company} · {job.location} · {job.sample ? 'Sample' : job.status}</p>
           <p className="text-emerald-300">Matched ({job.matched.length}/{job.matched.length + job.missing.length}) · {job.matched.join(', ') || 'None yet'}</p>
           <p className="text-amber-200">Missing · {job.missing.join(', ') || 'None'}</p>
           {!job.sample && <div className="flex gap-5">
