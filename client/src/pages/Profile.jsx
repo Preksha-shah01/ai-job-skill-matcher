@@ -36,9 +36,9 @@ export default function Profile({ user, setUser }) {
     <form className="panel space-y-5" onSubmit={save}>
       <label className="block">Full name<input className="field" required name="name" maxLength={100} defaultValue={user.name} /></label>
       <label className="block">Import résumé skills (optional)
-        <input className="field file:mr-3 file:text-blue-300" type="file" disabled={busy} accept=".pdf,.txt" onChange={upload} />
+        <input className="field file:mr-3 file:text-teal-800" type="file" disabled={busy} accept=".pdf,.txt" onChange={upload} />
       </label>
-      <p className="text-sm text-slate-400">TXT or text-based PDF, up to 5 pages and 1 MB. The server extracts suggested skills and discards the file.</p>
+      <p className="text-sm muted">TXT or text-based PDF, up to 5 pages and 1 MB. The server extracts suggested skills and discards the file.</p>
       <label className="block">Skills, separated by commas
         <textarea className="field" placeholder="Python, SQL, React, Git" value={skills} onChange={e => setSkills(e.target.value)} />
       </label>
@@ -46,7 +46,7 @@ export default function Profile({ user, setUser }) {
         <label className="block" key={label}>{label}
           <input className="field" name={label.toLowerCase()} maxLength={500} defaultValue={user[label.toLowerCase()] || ''} />
         </label>)}
-      <p role="status" className="text-amber-200">{message}</p>
+      <p role="status" className="text-amber-900">{message}</p>
       <button className="primary" disabled={busy}>{busy ? 'Working…' : 'Save profile'}</button>
     </form>
   </main>
